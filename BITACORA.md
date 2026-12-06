@@ -41,7 +41,7 @@
 
 ### Semana 1 · 2026-12-06
 - Nivel alcanzado: base (en curso)
-- PR: (pendiente, se añade al abrir el PR de `PauSa-semana-01/registro`)
+- PR: [#1 PauSa-semana-01/registro](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/pull/1)
 - Run del pipeline: [CI - fase de commit sobre `main`, en verde](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/actions/runs/47709835009)
 - Entorno: WSL Ubuntu 24.04, Python 3.12.3, `.venv` local. `make lint test`: flake8 sin errores, 30 pruebas pasan (3 deseleccionadas por `pytest.ini`).
 - Decisión técnica de la semana: trabajar solo en local (WSL) en lugar de Codespaces o la nube. Descarto Azure y AWS: no doy de alta las cuentas y haré las prácticas de despliegue en local.
