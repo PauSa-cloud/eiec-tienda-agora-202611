@@ -63,6 +63,8 @@ git bisect reset
 
 Resultado: entre `v1.0` y `HEAD` había 7 commits, y `git bisect run` encontró el culpable probando solo 3 (`2093235` OK → `5c74e93` ROTO → `bf2dc97` ROTO).
 
+También lo repetí a mano, marcando cada paso con `git bisect good` o `git bisect bad` después de ejecutar `python3 check.py` (en un laboratorio regenerado, con otros hashes): `6df9a12 Renombra variable interna` OK → `good`, `5115473 Mejora mensaje de check` ROTO → `bad`, `d88e96c Refactoriza el cálculo del subtotal` ROTO → `bad`. Git dio `d88e96c` como *first bad commit*: el mismo mensaje y el mismo diff que en la búsqueda automática.
+
 - **¿Qué commit introdujo el error?** El commit `bf2dc97` "Refactoriza el cálculo del subtotal". El hash cambia cada vez que se regenera el laboratorio. Ese commit aplica el descuento dos veces:
 
   ```diff
