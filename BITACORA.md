@@ -40,7 +40,7 @@
 ## Semana 1
 
 ### Semana 1 · 2026-12-06
-- Nivel alcanzado: base (en curso)
+- Nivel alcanzado: intermedio (laboratorio de `git bisect` completado)
 - PR: [#1 PauSa-semana-01/registro](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/pull/1)
 - Run del pipeline: [CI - fase de commit sobre `main`, en verde](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/actions/runs/47709835009)
 - Entorno: WSL Ubuntu 24.04, Python 3.12.3, `.venv` local. `make lint test`: flake8 sin errores, 30 pruebas pasan (3 deseleccionadas por `pytest.ini`).
@@ -48,6 +48,33 @@
 - Un fallo que el pipeline nos detectó y cómo lo leímos: ninguno esta semana; el primer run terminó en verde.
 - Diagnóstico de madurez inicial (detalle en la tabla "Diagnóstico de madurez"): Construcción e integración 1 · Entornos y despliegue 0 · Gestión de versiones −1 · Pruebas 1 · Configuración y datos 0. Lo más débil es la gestión de versiones: no hay etiquetas ni artefacto versionado, así que no se sabría qué versión está desplegada.
 - Aprendizaje / duda para la sesión: (pendiente)
+
+#### Nivel intermedio · Laboratorio de *diff debugging* con `git bisect`
+
+Comandos (en WSL, con `python3`):
+
+```bash
+bash scripts/lab_bisect.sh /tmp/lab-bisect
+cd /tmp/lab-bisect
+git bisect start HEAD v1.0
+git bisect run python3 check.py
+git bisect reset
+```
+
+Resultado: entre `v1.0` y `HEAD` había 7 commits, y `git bisect run` encontró el culpable probando solo 3 (`2093235` OK → `5c74e93` ROTO → `bf2dc97` ROTO).
+
+- **¿Qué commit introdujo el error?** El commit `bf2dc97` "Refactoriza el cálculo del subtotal". El hash cambia cada vez que se regenera el laboratorio. Ese commit aplica el descuento dos veces:
+
+  ```diff
+  -    return round(sum(precios) * (1 - descuento), 2)
+  +    subtotal = sum(precios) * (1 - descuento)
+  +    return round(subtotal * (1 - descuento), 2)
+  ```
+
+  Con un descuento del 10 %, `total([100], 0.1)` devuelve 81 en lugar de 90.
+- **¿Por qué su mensaje no ayudaba?** "Refactoriza" promete que el comportamiento no cambia, así que nadie revisaría ese commit buscando un error de cálculo. Además el mensaje no menciona el descuento, que es justo lo que cambió. Revisando el historial a mano, se habría descartado ese commit de los primeros.
+- **¿Cómo cambiaría la búsqueda con un solo commit gigante?** `git bisect` se quedaría en un paso y diría "el culpable es el commit gigante", lo cual ya sabíamos. El error seguiría escondido entre todos los cambios de ese commit y habría que buscarlo a mano. Con commits pequeños, cada paso de la búsqueda descarta la mitad de los candidatos (7 commits se resuelven en 3 pasos, unos 1000 en 10), y el commit que se encuentra es tan pequeño que el error se ve en el diff.
+
 
 ## Semana 2
 
