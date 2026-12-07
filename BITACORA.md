@@ -40,14 +40,33 @@
 ## Semana 1
 
 ### Semana 1 · 2026-12-06
-- Nivel alcanzado: intermedio (laboratorio de `git bisect` completado)
+- Nivel alcanzado: avanzado (bisect, decisión de ramas y hook commit-msg)
 - PR: [#1 PauSa-semana-01/registro](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/pull/1)
 - Run del pipeline: [CI - fase de commit sobre `main`, en verde](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/actions/runs/47709835009)
 - Entorno: WSL Ubuntu 24.04, Python 3.12.3, `.venv` local. `make lint test`: flake8 sin errores, 30 pruebas pasan (3 deseleccionadas por `pytest.ini`).
 - Decisión técnica de la semana: trabajar solo en local (WSL) en lugar de Codespaces o la nube. Descarto Azure. Tengo una cuenta de AWS activa, que se usará en las semanas 6 y 7 de despliegue en la nube. No publico el ID de la cuenta en el repositorio porque el fork es público.
 - Un fallo que el pipeline nos detectó y cómo lo leímos: ninguno esta semana; el primer run terminó en verde.
 - Diagnóstico de madurez inicial (detalle en la tabla "Diagnóstico de madurez"): Construcción e integración 1 · Entornos y despliegue 0 · Gestión de versiones −1 · Pruebas 1 · Configuración y datos 0. Lo más débil es la gestión de versiones: no hay etiquetas ni artefacto versionado, así que no se sabría qué versión está desplegada.
-- Aprendizaje / duda para la sesión: (pendiente)
+- Aprendizaje: aprendí a hacer un fork, que no sabía cómo se hacía ni para qué servía. Es mi copia del repositorio del curso, donde trabajo y dejo la evidencia sin tocar el original (`upstream`). También usé `reset` por primera vez (`git bisect reset` y `git reset --soft HEAD~1`). Ya conocía las ramas y los commits, pero nunca había necesitado revertir nada, porque siempre hago cambios pequeños y los pruebo constantemente. El laboratorio de `git bisect` confirmó por qué esa costumbre funciona.
+- Duda para la sesión: no tengo claro qué es un antipatrón ni cómo reconocer los del Tema 1 en Tienda Ágora.
+
+#### Preguntas para reflexionar
+
+- **¿Por qué el Tema 2 insiste en versionar también scripts, configuración y pruebas?** Porque el sistema no es solo el código de `app/`. Cómo se construye, cómo se prueba y cómo se configura también decide si funciona. Esta semana lo vi en mi propio fork:
+  - Las pruebas versionadas (`tests/`) permiten que CI compruebe cada cambio igual que en mi máquina.
+  - El script del laboratorio (`scripts/lab_bisect.sh`) genera siempre el mismo escenario.
+  - El hook `commit-msg` está en `scripts/hooks/` y no solo en `.git/hooks`, para que no se pierda al volver a clonar.
+
+  Si algo de esto vive fuera del repositorio, no se puede reproducir ni saber qué versión se usó. El repositorio debe ser la única fuente de verdad.
+- **¿Qué antipatrones del Tema 1 tiene Tienda Ágora hoy?** Pendiente: lo llevo como duda a la sesión.
+
+#### Nivel avanzado
+
+- Decisión de flujo de ramas: [`docs/decisiones/0001-flujo-de-ramas.md`](docs/decisiones/0001-flujo-de-ramas.md). Uso desarrollo basado en tronco con ramas cortas `PauSa-semana-NN/tema` y PR con CI en verde. Descarto GitFlow.
+- Hook `commit-msg` versionado en [`scripts/hooks/commit-msg`](scripts/hooks/commit-msg). Exige que la primera línea empiece por `PauSa-` y tenga al menos 10 caracteres después del prefijo; permite `Merge`, `Revert`, `fixup!` y `squash!`. Se instala con `git config core.hooksPath scripts/hooks`. Lo probé con estos mensajes:
+  - "arregla cosas": rechazado, falta el prefijo.
+  - "PauSa-fix": rechazado, demasiado corto.
+  - "PauSa-semana-01: mensaje correcto": aceptado.
 
 #### Nivel intermedio · Laboratorio de *diff debugging* con `git bisect`
 
