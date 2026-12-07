@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Hook commit-msg: exige mensajes descriptivos con el prefijo PauSa-.
+# Instalación (una vez por clon):  git config core.hooksPath scripts/hooks
+# Regla: la primera línea empieza por "PauSa-" y tiene al menos 10 caracteres después del prefijo.
+# Se permiten los mensajes que genera Git: Merge, Revert, fixup! y squash!.
+set -euo pipefail
+
+PREFIX="PauSa-"
+MIN_LEN=10
+
+# Primera línea que no sea comentario ni esté vacía.
+subject="$(grep -v '^#' "$1" | sed '/^[[:space:]]*$/d' | head -n 1 || true)"
+
+case "$subject" in
+  "Merge "* | "Revert "* | "fixup! "* | "squash! "*) exit 0 ;;
+esac
+
+if [[ "$subject" != "$PREFIX"* ]]; then
+  echo "commit-msg: el mensaje debe empezar por '${PREFIX}'." >&2
+  echo "  Recibido: '${subject}'" >&2
+  echo "  Ejemplo:  '${PREFIX}semana-01: añade diagnóstico de madurez'" >&2
+  exit 1
+fi
+
+rest="${subject#"$PREFIX"}"
+if (( ${#rest} < MIN_LEN )); then
+  echo "commit-msg: el mensaje es demasiado corto (mínimo ${MIN_LEN} caracteres después de '${PREFIX}')." >&2
+  echo "  Recibido: '${subject}'" >&2
+  exit 1
+fi

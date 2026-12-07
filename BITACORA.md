@@ -40,7 +40,7 @@
 ## Semana 1
 
 ### Semana 1 · 2026-12-06
-- Nivel alcanzado: intermedio (laboratorio de `git bisect` completado)
+- Nivel alcanzado: avanzado (bisect, decisión de ramas y hook commit-msg)
 - PR: [#1 PauSa-semana-01/registro](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/pull/1)
 - Run del pipeline: [CI - fase de commit sobre `main`, en verde](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/actions/runs/47709835009)
 - Entorno: WSL Ubuntu 24.04, Python 3.12.3, `.venv` local. `make lint test`: flake8 sin errores, 30 pruebas pasan (3 deseleccionadas por `pytest.ini`).
@@ -48,6 +48,14 @@
 - Un fallo que el pipeline nos detectó y cómo lo leímos: ninguno esta semana; el primer run terminó en verde.
 - Diagnóstico de madurez inicial (detalle en la tabla "Diagnóstico de madurez"): Construcción e integración 1 · Entornos y despliegue 0 · Gestión de versiones −1 · Pruebas 1 · Configuración y datos 0. Lo más débil es la gestión de versiones: no hay etiquetas ni artefacto versionado, así que no se sabría qué versión está desplegada.
 - Aprendizaje / duda para la sesión: (pendiente)
+
+#### Nivel avanzado
+
+- Decisión de flujo de ramas: [`docs/decisiones/0001-flujo-de-ramas.md`](docs/decisiones/0001-flujo-de-ramas.md). Uso desarrollo basado en tronco con ramas cortas `PauSa-semana-NN/tema` y PR con CI en verde. Descarto GitFlow.
+- Hook `commit-msg` versionado en [`scripts/hooks/commit-msg`](scripts/hooks/commit-msg). Exige que la primera línea empiece por `PauSa-` y tenga al menos 10 caracteres después del prefijo; permite `Merge`, `Revert`, `fixup!` y `squash!`. Se instala con `git config core.hooksPath scripts/hooks`. Lo probé con estos mensajes:
+  - "arregla cosas": rechazado, falta el prefijo.
+  - "PauSa-fix": rechazado, demasiado corto.
+  - "PauSa-semana-01: mensaje correcto": aceptado.
 
 #### Nivel intermedio · Laboratorio de *diff debugging* con `git bisect`
 
