@@ -10,7 +10,7 @@
 
 - Modalidad: individual
 - Fork: https://github.com/PauSa-cloud/eiec-tienda-agora-202611
-- Nube: Azure for Students (no) · AWS Educate (no). Decisión: todo el trabajo se hará en local.
+- Nube: Azure for Students (no) · AWS (activa: cuenta "PauSa", proveedor Amazon Web Services México; verificada en la consola de Administración de facturación y costos el 2026-12-06). El trabajo de las semanas 1 a 5 se hará en local.
 - Convención de nombres: ramas, commits y PR empiezan por `PauSa-`.
 
 ## Diagnóstico de madurez
@@ -44,7 +44,7 @@
 - PR: [#1 PauSa-semana-01/registro](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/pull/1)
 - Run del pipeline: [CI - fase de commit sobre `main`, en verde](https://github.com/PauSa-cloud/eiec-tienda-agora-202611/actions/runs/47709835009)
 - Entorno: WSL Ubuntu 24.04, Python 3.12.3, `.venv` local. `make lint test`: flake8 sin errores, 30 pruebas pasan (3 deseleccionadas por `pytest.ini`).
-- Decisión técnica de la semana: trabajar solo en local (WSL) en lugar de Codespaces o la nube. Descarto Azure y AWS: no doy de alta las cuentas y haré las prácticas de despliegue en local.
+- Decisión técnica de la semana: trabajar solo en local (WSL) en lugar de Codespaces o la nube. Descarto Azure. Tengo una cuenta de AWS activa, que se usará en las semanas 6 y 7 de despliegue en la nube. No publico el ID de la cuenta en el repositorio porque el fork es público.
 - Un fallo que el pipeline nos detectó y cómo lo leímos: ninguno esta semana; el primer run terminó en verde.
 - Diagnóstico de madurez inicial (detalle en la tabla "Diagnóstico de madurez"): Construcción e integración 1 · Entornos y despliegue 0 · Gestión de versiones −1 · Pruebas 1 · Configuración y datos 0. Lo más débil es la gestión de versiones: no hay etiquetas ni artefacto versionado, así que no se sabría qué versión está desplegada.
 - Aprendizaje / duda para la sesión: (pendiente)
